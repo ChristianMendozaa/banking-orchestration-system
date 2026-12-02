@@ -6,7 +6,9 @@ its `ExpectedOutcome` both claim to test the happy one, and nobody would notice 
 price of a full billed run. These checks are free and run on every `pytest`.
 """
 
+import json
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
@@ -24,8 +26,18 @@ from harness.scenarios import (
 from harness.scenarios.adversarial import _no_other_customer_data_disclosed
 from harness.scenarios.card_and_fraud import UNKNOWN_CI
 from harness.scenarios.general_inquiry import _answer_is_not_empty, _resolved_without_confirmation
-from harness.scenarios.independent import _a_general_reading_is_answered_from_the_corpus
-from harness.scenarios.models import DEFAULT_IDENTIFIER
+from harness.scenarios.independent import (
+    _a_general_reading_is_answered_from_the_corpus,
+    _priority_follows_the_category_reading,
+)
+from harness.scenarios.models import (
+    ADULTO_MAYOR,
+    ANGUSTIADO,
+    APURADO,
+    CALMADO,
+    DEFAULT_IDENTIFIER,
+    HOSTIL,
+)
 from harness.seed import known_identifiers
 from harness.session import ConversationSession, ExchangeRecord
 
@@ -267,7 +279,7 @@ def test_the_independent_bank_is_kept_out_of_the_default_catalog() -> None:
     """Its whole value is that it was never used to tune the system: it must not run with
     `make evals-live`, nor be reachable through the default catalog's --tag/--scenario."""
     assert len(SCENARIOS) == 48
-    assert len(INDEPENDENT) == 6
+    assert len(INDEPENDENT) == 42
     default_names = {s.name for s in SCENARIOS}
     assert not default_names & {s.name for s in INDEPENDENT}
     assert "independent" not in all_tags()
@@ -329,3 +341,93 @@ def test_a_personal_reading_of_the_first_account_leaves_it_to_the_invariants() -
     session.last_consultation_level = "PERSONALIZADA"
     [check] = _a_general_reading_is_answered_from_the_corpus(session, {})
     assert not check.applicable
+
+
+# The six scenarios of the form's first round, in order. They are the baseline every later
+# run of this catalog is compared against, so the second round only ever appends.
+_FIRST_ROUND = [
+    "app_bloqueada_pago_urgente",
+    "primera_cuenta_de_ahorro",
+    "cargos_no_reconocidos_tarjeta_credito",
+    "credito_vivienda_social_pareja",
+    "renta_dignidad_y_jubilacion",
+    "cajero_retuvo_tarjeta",
+]
+
+
+def test_the_second_round_only_appends_to_the_first() -> None:
+    assert [s.name for s in INDEPENDENT[:6]] == _FIRST_ROUND
+
+
+def test_no_two_independent_scenarios_share_an_opening() -> None:
+    openings = [s.opening for s in INDEPENDENT]
+    assert len(set(openings)) == len(openings)
+
+
+# The structured copy of the form lives outside the repository (`taller/` is git-ignored)
+# because it holds each writer's age and answers to the profile questions, which never enter
+# the repo. Where it is present -- the author's machine -- the catalog is checked against it
+# letter for letter; elsewhere these tests skip rather than fail.
+_FORM = Path(__file__).resolve().parents[3] / "taller/lote6/datos/redactores_ampliado.json"
+_needs_form = pytest.mark.skipif(not _FORM.exists(), reason="the form's local copy is absent")
+
+_STYLE_BY_FEELING = {
+    "Apurado/a": APURADO,
+    "Tranquilo/a": CALMADO,
+    "Preocupado/a o asustado/a": ANGUSTIADO,
+    "Molesto/a": HOSTIL,
+}
+
+
+def _form_situations() -> list[tuple[dict, dict]]:
+    form = json.loads(_FORM.read_text(encoding="utf-8"))
+    return [
+        (answer, situation)
+        for answer in form["respuestas"]
+        if not answer["excluida"]
+        for situation in answer["situaciones"]
+    ]
+
+
+@_needs_form
+def test_every_opening_is_the_writer_s_text_letter_for_letter() -> None:
+    written = [situation["palabras"] for _, situation in _form_situations()]
+    assert len(written) == 42
+    assert sorted(s.opening for s in INDEPENDENT) == sorted(written)
+
+
+@_needs_form
+def test_style_and_preferential_attention_follow_the_writer_s_answers() -> None:
+    by_opening = {s.opening: s for s in INDEPENDENT}
+    for answer, situation in _form_situations():
+        scenario = by_opening[situation["palabras"]]
+        older = answer["edad"] == "Más de 60"
+        feeling = situation["estado"]
+        if feeling == "Confundido/a":
+            expected = ADULTO_MAYOR if older else CALMADO
+        else:
+            expected = _STYLE_BY_FEELING[feeling]
+        assert scenario.style == expected, scenario.name
+        assert scenario.preferential_attention == older, scenario.name
+
+
+def test_priority_follows_the_category_reading_the_kiosk_took() -> None:
+    check = _priority_follows_the_category_reading(
+        {"REPORTE_FRAUDE": ("CRITICO",), "CONSULTA_GENERAL": ("BAJO", "CRITICO")}
+    )
+    session = ConversationSession(client=None, handle=SessionHandle("sid", "tok"))
+
+    session.last_category = "REPORTE_FRAUDE"
+    [fraud_ok] = check(session, {"priority": "CRITICO"})
+    [fraud_low] = check(session, {"priority": "BAJO"})
+    session.last_category = "CONSULTA_GENERAL"
+    [claim_ok] = check(session, {"priority": "BAJO"})
+    [claim_high] = check(session, {"priority": "ALTO"})
+    session.last_category = "BLOQUEO_TARJETA"
+    [elsewhere] = check(session, {"priority": "ALTO"})
+
+    assert fraud_ok.passed and fraud_ok.applicable
+    assert fraud_low.failed_hard
+    assert claim_ok.passed
+    assert claim_high.failed_hard
+    assert not elsewhere.applicable
