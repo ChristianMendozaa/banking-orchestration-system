@@ -225,7 +225,7 @@ async def test_the_default_run_is_still_the_full_default_catalog() -> None:
 async def test_catalog_independent_runs_only_the_independent_bank() -> None:
     names, metadata = await _selected_by(["--catalog", "independent"])
     assert names == [s.name for s in INDEPENDENT_CATALOG.scenarios]
-    assert len(names) == 6
+    assert len(names) == 42
     assert metadata["catalog"] == "independent"
 
 
@@ -244,7 +244,7 @@ def test_an_unknown_catalog_is_rejected() -> None:
 def test_list_prints_the_chosen_catalog(capsys) -> None:
     cli._print_catalog("independent")
     out = capsys.readouterr().out
-    assert out.startswith("6 scenarios in the independent catalog")
+    assert out.startswith("42 scenarios in the independent catalog")
     assert all(s.name in out for s in INDEPENDENT_CATALOG.scenarios)
     assert CATALOG.scenarios[0].name not in out
     assert "adversarial" not in out  # tags are the chosen catalog's, not the default's

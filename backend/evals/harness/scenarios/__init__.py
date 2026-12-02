@@ -15,8 +15,8 @@ stays coherent. It is what every `make evals-*` target runs.
 | Transcription noise | `asr_noise` | Corrupted transcripts: no confident misroute |
 | Protocol | `protocol` | State-machine guards against the live PostgreSQL stack |
 
-A second catalog, `independent` (6 scenarios, `independent.py`), holds situations written by
-people outside the project. It is never part of the default selection: it runs only with
+A second catalog, `independent` (42 scenarios, `independent.py`), holds situations written by
+21 people outside the project. It is never part of the default selection: it runs only with
 `--catalog independent`, so it is never used to tune the system and its results are
 reported apart from the default catalog's.
 """

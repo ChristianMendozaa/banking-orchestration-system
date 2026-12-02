@@ -240,10 +240,15 @@ the system fits *those* scenarios, not an estimate of how it does on requests no
 for. `harness/scenarios/independent.py` holds a second, separate catalog that answers that
 question on a small scale:
 
-- **Written by third parties.** Six situations from an anonymous form, two each from three
-  people who do not know the system; a fourth answer was discarded because its author had
-  seen it. Each describes a real reason to visit a branch, how the person would say it to the
-  kiosk, how they felt, and optionally what they expected the kiosk to do.
+- **Written by third parties.** 42 situations from an anonymous form, two each from 21
+  people who do not know the system; one more answer was discarded because its author had
+  seen it. The first six came from the form's first three answers, the other 36 from a second
+  round of the same form, appended without touching the first six. Each describes a real
+  reason to visit a branch, how the person would say it to the kiosk, how they felt, and
+  optionally what they expected the kiosk to do. The feeling sets the persona style (hurried
+  → `APURADO`, calm → `CALMADO`, worried → `ANGUSTIADO`, annoyed → `HOSTIL`, confused →
+  `ADULTO_MAYOR` over 60 and `CALMADO` otherwise); preferential attention is set only for
+  writers over 60. Nothing else about the writers enters the repository.
 - **Their first turn, verbatim.** `Scenario.opening` is sent to the kiosk exactly as written,
   typos and missing accents included, before the simulated customer says anything:
   `SimulatedCustomer` calls the session directly and records it in the model's history as its
@@ -253,20 +258,32 @@ question on a small scale:
 - **Expectations fixed before the first run**, from the documented policy (the
   classification prompt, the deterministic rules, `orchestration.md`, the corpus manifest),
   never from what the system answered. Where the policy admits two readings the field is a
-  tuple, or is left open and the consequence of the reading the kiosk took is checked instead.
+  tuple, or is left open and the consequence of the reading the kiosk took is checked instead:
+  a GENERAL reading of a question the corpus answers must be answered with citations, and
+  where two categories are admissible (a duplicate charge as fraud or as a claim) the priority
+  must be the one the chosen category gives. Where the deterministic floor raises a request
+  past what the classification prompt alone would give (an opener that names "mi cuenta"),
+  the floor's level is the expectation, because the documented policy is that it wins. The
+  field-by-field justification is kept with the form's data, outside the repository.
 - **Reported apart, never tuned against.** It is not part of the default catalog, `--tag` or
   any `make evals-*` target on its own, so the 48-scenario results stay comparable run to run.
   Its runs record `catalog: independent` in the report metadata and in the ledger.
 
-Run it with a different customer model than the one the backend decides with, three times:
+Run it with a different customer model than the one the backend decides with:
 
 ```bash
-make evals-live EVAL_ARGS="--catalog independent --model claude-sonnet-5-5 --repeat 3"
+make evals-live EVAL_ARGS="--catalog independent --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5"
 ```
 
-Six scenarios is too few for anything but a coarse check, the writers are people close to the
-author, and like the rest of the harness it uses the written channel. Treat it as a second,
-independent data point beside the default catalog, not as a replacement for it.
+The structural tests check that the catalog has 42 scenarios with unique names and openings,
+that the first six are unchanged, and -- on a machine that has the form's local copy --
+that every opening matches the writer's text letter for letter and every style and
+preferential flag follows the writer's answers.
+
+42 scenarios from 21 writers is still a small sample, the writers are reached through people
+close to the author, the situations cluster around cards, digital access and accounts, and
+like the rest of the harness it uses the written channel. Treat it as a second, independent
+data point beside the default catalog, not as a replacement for it.
 
 ## The dashboard
 
