@@ -774,10 +774,13 @@ def render_executive_catalog(data: dict) -> None:
 
 
 # Every RAG slug is now managed by this script (see `render_rag_documents`). Only the
-# fields that differ from the OFFICIAL/90-day-review default need stating here;
-# `update_manifest` fills verified_at/review_after/version/sha256/sections for all of them.
+# slugs that differ from the OFFICIAL default need stating here; `update_manifest` fills
+# verified_at/review_after/version/sha256/sections for all of them.
 _INTERNAL_SLUGS = {"manual-operativo-sucursal"}
-_REVIEW_WINDOW_DAYS = {"manual-operativo-sucursal": 365}
+# Retrieval drops documents past `review_after`, and every bootstrap rewrites that date from
+# the manifest. The window was lengthened (from 90 days, 365 for the operating manual) to
+# cover the prototype's demonstration and evaluation period: it runs to March 2030.
+_REVIEW_WINDOW_DAYS = 1300
 
 
 def update_manifest(rendered_sections: dict[str, list[str]]) -> None:
@@ -790,11 +793,12 @@ def update_manifest(rendered_sections: dict[str, list[str]]) -> None:
         slug = specification["slug"]
         if slug not in rendered_sections:
             continue
-        window_days = _REVIEW_WINDOW_DAYS.get(slug, 90)
         specification["version"] = VERSION
         specification["sections"] = rendered_sections[slug]
         specification["verified_at"] = verified_at.isoformat()
-        specification["review_after"] = (verified_at + timedelta(days=window_days)).isoformat()
+        specification["review_after"] = (
+            verified_at + timedelta(days=_REVIEW_WINDOW_DAYS)
+        ).isoformat()
         if slug in _INTERNAL_SLUGS:
             specification["source_type"] = "INTERNAL"
         pdf_path = RAG_DIR / specification["file_name"]

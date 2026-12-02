@@ -1,6 +1,7 @@
 import hashlib
 import json
 import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -46,6 +47,13 @@ def test_manifest_hashes_match_versioned_pdfs() -> None:
     for item in manifest["documents"]:
         digest = hashlib.sha256((CORPUS_DIR / item["file_name"]).read_bytes()).hexdigest()
         assert digest == item["sha256"]
+
+
+def test_manifest_documents_outlive_the_demonstration_period() -> None:
+    """The 90-day window expired on 2026-11-29 and retrieval dropped seven of eight documents."""
+    manifest = json.loads((CORPUS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for item in manifest["documents"]:
+        assert datetime.fromisoformat(item["review_after"]) >= datetime(2029, 12, 31, tzinfo=UTC)
 
 
 async def test_ingestion_is_idempotent_and_backfills_skill_embeddings() -> None:
