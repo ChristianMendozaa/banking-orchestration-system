@@ -25,7 +25,7 @@
         "https://www.bmsc.com.bo/clientBenefitDetails?key=detalle-beneficio-cinco"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "26b739928cdf2f30fbdc06fdf3b0a0b2b2cf3646512684d038bb90e8db0537e7"
     },
     {
@@ -52,7 +52,7 @@
         "https://www.bmsc.com.bo/"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "60154c67ea8cbf1d7937eafacdd313a3e111ff41fcbbb62d422bc038097ad1c3"
     },
     {
@@ -78,7 +78,7 @@
         "https://asfi.gob.bo/pb/tiempos-maximos-atencion-creditos"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "41d4b4a91a859887f73963fc44391393f0a9a640d4991754b67fd422cd1d36c5"
     },
     {
@@ -106,7 +106,7 @@
         "https://www.bmsc.com.bo/"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "a6e62042eb42efed1ebf2a005d467ffa5a29b295a01efa83e4f1a9726ff237ad"
     },
     {
@@ -133,7 +133,7 @@
         "https://www.bmsc.com.bo/insuranceDetails?key=Tarjeta-Debito-detalle"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "17cf0af254b9f2f9f98a317c9911674557ad3ee9eb1b948260178209fde867f1"
     },
     {
@@ -158,7 +158,7 @@
         "https://www.asfi.gob.bo/sites/default/files/2025-09/Ley%20N%C2%B0%20393%20de%20Servicios%20Financieros.pdf"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "4c1f15069f48b8fd34f2e9295c5c3a55cb5df4630b7d4f1c865502a63a9c17e2"
     },
     {
@@ -184,7 +184,7 @@
       ],
       "source_urls": [],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2027-08-31T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "a604c0170d18a879dea91371144460732479afc1cfc27f9ca1be5fd3c3418a42"
     },
     {
@@ -218,7 +218,7 @@
         "https://asfi.gob.bo/la/derechos-del-consumidor-financiero"
       ],
       "verified_at": "2026-08-31T00:00:00+00:00",
-      "review_after": "2026-11-29T00:00:00+00:00",
+      "review_after": "2030-03-23T00:00:00+00:00",
       "sha256": "6d4f559c45d0468c116fdc9ad3dfdd8b878a1764a206603cd1e1ced63bfe4560"
     }
   ]
