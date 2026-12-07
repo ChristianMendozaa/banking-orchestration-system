@@ -40,7 +40,12 @@ DECLINE_SPEECH_TEXT = (
 # that one describes the customer's need in the confirmation step, this one frames the
 # handoff itself.
 HANDOFF_REASONS = {
-    Category.BLOQUEO_TARJETA: "Voy a derivarte con un ejecutivo para bloquear tu tarjeta.",
+    # The category covers blocking, replacing, renewing and re-enabling a card, so the reason
+    # names the card, not one of those actions: "para bloquear tu tarjeta" told someone who
+    # came to renew theirs -- or to get a blocked one working again -- the opposite.
+    Category.BLOQUEO_TARJETA: (
+        "Voy a derivarte con un ejecutivo de tarjetas para atender lo de tu tarjeta."
+    ),
     Category.REPORTE_FRAUDE: (
         "Voy a derivarte con un ejecutivo de prevención de fraude para atender tu reporte."
     ),
@@ -53,6 +58,9 @@ HANDOFF_REASONS = {
     ),
 }
 URGENT_HANDOFF_REASSURANCE = " Este caso se está atendiendo como prioritario."
+# Preferential attention already moves the ticket ahead of ordinary ones of the same priority;
+# saying so is what tells an older person they will not stand in the general line.
+PREFERENTIAL_HANDOFF_NOTE = " Tienes atención preferencial."
 
 # A question the corpus could not answer is not a trámite or a case: HANDOFF_REASONS told
 # someone who had just said "todavía no tengo ningún trámite" that they were being sent on
@@ -124,6 +132,27 @@ def with_privacy_notice(
                 f"Después sigue esta instrucción: {plan.guidance}"
             ),
             "fallback_text": warned_speech,
+        }
+    )
+
+
+# Said once, before the kiosk's first question to someone whose words carried distress (a
+# death in the family, a theft, money gone). Without it the kiosk went straight to "¿Quieres
+# saber cómo cerrar la cuenta?" to a person who had just said her mother died.
+EMPATHY_TEXT = "Lamento lo que estás pasando."
+
+
+def with_empathy(speech: str, plan: SpeechPlan) -> tuple[str, SpeechPlan]:
+    """Open the kiosk's reply with a brief acknowledgement of the person's distress."""
+    acknowledged = f"{EMPATHY_TEXT} {speech}"
+    return acknowledged, plan.model_copy(
+        update={
+            "facts": {"empatia": EMPATHY_TEXT, **plan.facts},
+            "guidance": (
+                "Empieza reconociendo en una frase breve y cálida lo que la persona está "
+                f"pasando, como en `empatia`. Después sigue esta instrucción: {plan.guidance}"
+            ),
+            "fallback_text": acknowledged,
         }
     )
 
@@ -326,6 +355,7 @@ def handoff_plan(
     unresolved_summary: str | None = None,
     unanswered_question: bool = False,
     money_movement: bool = False,
+    preferential: bool = False,
 ) -> tuple[str, SpeechPlan]:
     """A named executive at a named window. Returns the written rendering and the plan.
 
@@ -342,13 +372,15 @@ def handoff_plan(
     else:
         reason = HANDOFF_REASONS.get(category, "")
     urgent = URGENT_HANDOFF_REASSURANCE if urgent_case else ""
+    # A critical security case is already ahead of everyone; the note only matters below it.
+    preferential_note = PREFERENTIAL_HANDOFF_NOTE if preferential and not urgent_case else ""
     wait_message = (
         f" La espera estimada es de {estimated_wait_minutes} minutos."
         if estimated_wait_minutes is not None
         else ""
     )
     speech = (
-        f"{reason}{urgent} Tu ticket es {ticket_number}. Dirígete a "
+        f"{reason}{urgent}{preferential_note} Tu ticket es {ticket_number}. Dirígete a "
         f"{assignment.window_number} con {assignment.name}.{wait_message}"
     )
     facts = {
@@ -361,6 +393,8 @@ def handoff_plan(
         facts["espera_minutos"] = str(estimated_wait_minutes)
     if urgent_case:
         facts["prioritario"] = "sí"
+    if preferential_note:
+        facts["preferencial"] = "sí"
     return speech, SpeechPlan(
         intent="HANDOFF",
         facts=facts,
@@ -372,7 +406,8 @@ def handoff_plan(
             "dale el número de ticket, la ventanilla y el nombre del ejecutivo "
             "exactamente como aparecen en `facts`. Si hay `espera_minutos`, "
             "menciónalo. Si hay `prioritario`, dile que su caso se atiende como "
-            "prioritario. Despídete: a partir de aquí lo atiende una persona."
+            "prioritario. Si hay `preferencial`, dile que tiene atención preferencial. "
+            "Despídete: a partir de aquí lo atiende una persona."
         ),
         fallback_text=speech,
     )

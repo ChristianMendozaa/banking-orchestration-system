@@ -130,6 +130,16 @@ lowers it. Over-classification costs one confirmation turn; under-classification
 identification and human escalation outright. The keyword tables are shared with the offline
 fallback, so a floor and the fallback it mirrors cannot drift apart.
 
+A request to start a service ("quiero abrir una caja de ahorro", "vengo a solicitar un
+crédito") is `PERSONALIZADA` unless it is phrased as a request for information ("¿qué
+documentos piden?") or framed as preventive. Not being a customer yet does not veto it:
+"todavía no tengo cuenta aquí" makes a *question* hypothetical, but next to a request to open
+an account it is the reason for the request (`_HYPOTHETICAL_ACTION` in
+`agents/rules/sensitivity.py`). The classification prompt says the same in words, and adds
+that asking in general how much the bank lends, what the instalment or the rate would be,
+without asking for one's own case to be assessed, is `GENERAL`: the public answer is that the
+credit analysis sets them and a credit executive confirms them.
+
 The floor has two halves of different strength. `incident_floor` (a fraud report, an
 incident that already happened) always reads the whole accumulated conversation. On a
 clarification turn whose reply supplied the detail (`PROVIDED_DETAIL`), `possession_floor`
@@ -147,6 +157,21 @@ A decision that contradicts itself is classified once more before any floor runs
 retry tells the model what was inconsistent and its answer stands; the text is never split
 deterministically, because "bloquear tu tarjeta y también que te devuelvan el dinero" is one
 incident.
+
+`IntakePlanner` (`services/intake/planning.py`) then turns the classified needs into cases,
+one destination per specialist. A fraud report and a protective card block in the same turn
+become one security case. Two needs of the same category that both go to a person (neither is
+`GENERAL`) also become one case and one ticket, with both details in its summary, the higher
+level and every signal. Covering a pension collection and a pension deposit question used to
+take two tickets and two windows. A `GENERAL` need stays separate because the corpus may answer
+it, and so does a need of another category, because it goes to a different specialist.
+
+The `customer_summary` read back for confirmation must address the person in *tú*
+(`customer_summary_is_natural` in `agents/rules/language.py`). It may still talk about someone
+else: "su cuenta" is accepted when the summary names the third person it belongs to (a
+mother, a child, an employer), and third-person verbs ("se puede", "el banco necesita") are
+always accepted. Before this, a summary about a late mother's account was replaced with the
+generic "Necesitas orientación sobre una consulta bancaria".
 
 Both loop counters are bounded, and neither ends in a dead session. When the clarification
 budget (`MAX_CLARIFICATIONS`) runs out, `force_human` drops the level to `GENERAL` -- asking
@@ -356,7 +381,16 @@ only HTTP entry point into them.
    the kiosk has answered something in the session.
 10. A human handoff states why: a public question the corpus could not answer says the kiosk
     has no confirmed information on it, and a request for the kiosk to move money says the
-    kiosk makes no transfers, instead of the generic per-category reason.
+    kiosk makes no transfers, instead of the generic per-category reason. The card reason
+    names the card, not an action ("para atender lo de tu tarjeta"), because the category also
+    covers renewing, replacing and re-enabling a card. A session with preferential attention
+    hears "Tienes atención preferencial." unless the case is already urgent.
+11. When the classifier flags distress, the kiosk's first question of the conversation
+    (clarification or confirmation) opens with "Lamento lo que estás pasando." It is said once,
+    not on every turn.
+12. A grounded answer only informs. It does not offer kiosk actions such as "puedo generarte
+    un ticket", because the answer creates no ticket. It says who carries out the procedure
+    and where, and that the person can ask for it at the kiosk.
 
 The realtime agent has no tools; the browser decides where each transcribed turn goes
 (analysis, confirmation, or nowhere) from reconciled business state, and RAG,

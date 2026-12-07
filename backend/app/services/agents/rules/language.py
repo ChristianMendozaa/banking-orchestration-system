@@ -64,6 +64,33 @@ def customer_facing_text_is_natural(text: str) -> bool:
     return not _UNNATURAL_CUSTOMER_LANGUAGE.search(text)
 
 
+# `customer_summary` is checked by its own predicate. It must start with "Necesitas" or
+# "Quieres" (`_NATURAL_SUMMARY_OPENING`), so it is already addressed in tú; what it describes,
+# though, is often someone else -- a mother who died, a child's account, an employer -- and
+# the shared predicate threw away every summary that said "su cuenta" or "cómo se puede
+# cerrar" about them, replacing it with "Necesitas orientación sobre una consulta bancaria"
+# (2026-12-02, a daughter closing her late mother's account). Third-person verbs are always
+# fine here; "su"/"sus" only when the summary names the third person they belong to.
+_SUMMARY_UNNATURAL = re.compile(
+    r"\busuario\b|\b(?:el|la|un|una)\s+(?:cliente|persona)\b|\b(?:usted|ustedes)\b|"
+    r"\b(?:indique|ingrese|describa|d[ií]game|confirme|cu[eé]nteme|responda|escriba)\b",
+    re.IGNORECASE,
+)
+_POSSESSIVE = re.compile(r"\b(?:su|sus)\b", re.IGNORECASE)
+_THIRD_PARTY = re.compile(
+    r"\b(?:mam[aá]|pap[aá]|madre|padre|hij[oa]s?|esposa?|espos[oa]s?|pareja|herman[oa]s?|"
+    r"abuel[oa]s?|niet[oa]s?|t[ií][oa]s?|familiar(?:es)?|titular|beneficiari[oa]s?|"
+    r"empleador|empresa|negocio|jefe|due[nñ][oa])\b",
+    re.IGNORECASE,
+)
+
+
+def customer_summary_is_natural(text: str) -> bool:
+    if _SUMMARY_UNNATURAL.search(text):
+        return False
+    return not _POSSESSIVE.search(text) or bool(_THIRD_PARTY.search(text))
+
+
 # The person at the kiosk does not know a corpus exists, so an answer that cites "la
 # evidencia" reads like an internal note ("La evidencia documenta...", 2026-10-21).
 _CORPUS_REFERENCE = re.compile(

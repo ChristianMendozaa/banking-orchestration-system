@@ -19,6 +19,7 @@ from app.services.agents.rules.language import (
     _SUMMARY_IS_A_QUESTION,
     customer_facing_text_is_natural,
     customer_summary_for,
+    customer_summary_is_natural,
     summary_lists_an_unreturned_need,
 )
 from app.services.agents.rules.sensitivity import (
@@ -155,7 +156,7 @@ class ClassificationAgent:
     @staticmethod
     def _ensure_customer_language(decision: ClassificationDecision) -> ClassificationDecision:
         customer_summary = decision.customer_summary.strip()
-        if not customer_facing_text_is_natural(customer_summary) or not (
+        if not customer_summary_is_natural(customer_summary) or not (
             _NATURAL_SUMMARY_OPENING.search(customer_summary)
         ):
             customer_summary = customer_summary_for(decision.category)

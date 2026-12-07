@@ -66,8 +66,10 @@ class IntakePlanner:
 
     Fraud reporting and protective card blocking raised in the same turn belong to one
     security-incident workflow: the security specialist owns both actions and the customer
-    must receive one destination. Other combinations remain independent because they may be
-    answered or routed separately.
+    must receive one destination. Two needs of the same category that both go to a person
+    are one destination too: the same specialist handles both, so they share one case and
+    one ticket. Other combinations remain independent because they may be answered or routed
+    separately.
     """
 
     def plan(self, decision: ClassificationDecision) -> ClassificationDecision:
@@ -87,6 +89,7 @@ class IntakePlanner:
         ]
         candidates = self._deduplicate_exact_candidates(candidates)
         candidates = self._consolidate_security_incident(candidates)
+        candidates = self._consolidate_same_human_destination(candidates)
         candidates.sort(key=self._risk_key, reverse=True)
 
         first, *additional = candidates
@@ -156,6 +159,52 @@ class IntakePlanner:
         independent = [need for need in needs if need not in security]
         independent.insert(min(first_security_index, len(independent)), owner)
         return independent
+
+    @staticmethod
+    def _consolidate_same_human_destination(needs: list[ClassifiedNeed]) -> list[ClassifiedNeed]:
+        """One ticket per specialist, not per sentence.
+
+        "Vengo a cobrar la renta y también quiero saber si ya me pagaron la jubilación"
+        became two CONSULTA_GENERAL cases, two tickets and two windows for one older person
+        (2026-12-02): both needs were PERSONALIZADA, both went to an executive with the same
+        skill. A GENERAL need is left alone -- it may be answered from the corpus -- and so is
+        every need of another category, which routes to a different specialist.
+        """
+        groups: dict[Category, list[ClassifiedNeed]] = {}
+        for need in needs:
+            if need.consultation_level is not ConsultationLevel.GENERAL:
+                groups.setdefault(need.category, []).append(need)
+
+        merged: dict[Category, ClassifiedNeed] = {}
+        for category, group in groups.items():
+            if len(group) < 2:
+                continue
+            merged[category] = group[0].model_copy(
+                update={
+                    "summary": _merge_case_details([need.summary for need in group]),
+                    "customer_summary": _merge_case_details(
+                        [need.customer_summary for need in group]
+                    ),
+                    "consultation_level": max(
+                        (need.consultation_level for need in group), key=_LEVEL_ORDER.__getitem__
+                    ),
+                    "confidence": max(need.confidence for need in group),
+                    "urgency_detected": any(need.urgency_detected for need in group),
+                    "security_incident": any(need.security_incident for need in group),
+                    "distress_detected": any(need.distress_detected for need in group),
+                }
+            )
+        if not merged:
+            return needs
+
+        result: list[ClassifiedNeed] = []
+        for need in needs:
+            owner = merged.get(need.category)
+            if owner is None or need.consultation_level is ConsultationLevel.GENERAL:
+                result.append(need)
+            elif owner not in result:
+                result.append(owner)
+        return result
 
     @staticmethod
     def _risk_key(need: ClassifiedNeed) -> tuple[bool, int, int]:
