@@ -265,9 +265,24 @@ question on a small scale:
   past what the classification prompt alone would give (an opener that names "mi cuenta"),
   the floor's level is the expectation, because the documented policy is that it wins. The
   field-by-field justification is kept with the form's data, outside the repository.
-- **Reported apart, never tuned against.** It is not part of the default catalog, `--tag` or
-  any `make evals-*` target on its own, so the 48-scenario results stay comparable run to run.
-  Its runs record `catalog: independent` in the report metadata and in the ledger.
+- **Reported apart.** It is not part of the default catalog, `--tag` or any `make evals-*`
+  target on its own, so the 48-scenario results stay comparable run to run. Its runs record
+  `catalog: independent` in the report metadata and in the ledger.
+- **Used for diagnosis once, from 2026-12-02.** The bank went unseen through the runs of
+  commit `3ecf040`, which passed 39 of 42 scenarios without the judge and 35 with it. Those
+  runs were then read to find out why seven scenarios fell short. Each cause was fixed in
+  general form, with deterministic tests worded independently of the form:
+  - "caja de ahorro" was missing from the service-request floor;
+  - the corpus had no section on where a credit is started or who opens a salary account;
+  - the classification prompt had no rule for general questions about loan amounts;
+  - the card handoff always said "bloquear";
+  - summaries about a third person were discarded;
+  - distress went unacknowledged;
+  - same-specialist needs got two tickets.
+
+  From that point the bank is evidence that those causes are fixed, not a held-out estimate
+  of how the kiosk does on requests nobody looked at. A new round of the form is the next
+  independent measurement.
 
 Run it with a different customer model than the one the backend decides with:
 

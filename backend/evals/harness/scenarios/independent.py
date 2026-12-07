@@ -9,7 +9,7 @@ to a branch, how they would say it to the kiosk, how they felt, and, optionally,
 expected the kiosk to do. The first six came from the form's first three answers; the other
 36 from a second round of the same form.
 
-Three rules keep the bank independent:
+Two rules keep the bank independent, and a third held until the 2026-12-02 runs:
 
 - **Their words, not a model's.** `opening` is the form's answer to "¿Cómo se lo dirías al
   kiosco?", sent verbatim -- typos, missing accents and all. The simulated customer only
@@ -19,9 +19,16 @@ Three rules keep the bank independent:
   `docs/orchestration.md`, `backend/doc/rag/manifest.json`) and never from what the system
   happened to answer. Where the policy admits more than one reading the field is a tuple,
   or is left open and checked against the reading the kiosk took.
-- **Never used for tuning.** It is a separate catalog, not part of the default selection or
-  of `make evals-live`; it runs only with `--catalog independent`, and its results are
-  reported apart from the main bank.
+- **Separate, and no longer unseen.** It is a separate catalog, not part of the default
+  selection or of `make evals-live`; it runs only with `--catalog independent`, and its
+  results are reported apart from the main bank. Until the runs of commit `3ecf040`
+  (2026-12-02) it was never used for tuning. Those runs were then used to diagnose why
+  seven scenarios fell short, and the causes were fixed in general form, each with
+  deterministic tests worded independently of the form: a savings-account request the floor
+  did not recognise, two corpus sections nobody had written, a classification boundary for
+  credit amounts, and four wording and routing defects. Since then the bank is evidence
+  that those causes are fixed, not a held-out estimate. A new round of the form would be the
+  next independent measurement.
 
 `goal` restates the person's need and their expectation of the kiosk in the second person,
 so the simulated customer can answer follow-up questions the way they would. `style` maps
