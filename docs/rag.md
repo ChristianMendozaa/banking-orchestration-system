@@ -35,15 +35,25 @@ An automatic response requires all of the following:
 Every retrieval attempt records its outcome, prompt version, retrieved chunk metadata, and an answer hash when applicable. The raw generated answer is not duplicated in the RAG audit record.
 
 The corpus itself is eight manifest-managed PDFs (`backend/doc/rag/`), currently at version
-`2026.08.2` -- regenerated in August 2026 with the sections the eval runs showed missing
-(agency hours, accounts for minors, periodic-payment deposits, among others), each with a
-fresh `sha256`, `verified_at`, and `review_after`. The ingestion CLI verifies the `sha256` before
+`2026.12.1`. Version `2026.08.2` added the sections the eval runs showed missing (agency hours,
+accounts for minors, periodic-payment deposits, among others). `2026.12.1` adds the questions
+people ask right after the requirements: "¿Cómo y dónde inicio una solicitud de crédito?" and
+"¿Cómo abro una cuenta para recibir mi sueldo?". It also lists the Ventanilla 2 platform desk
+in the operating manual. Each regeneration writes a fresh `sha256`, `verified_at`, and
+`review_after`. The ingestion CLI verifies the `sha256` before
 indexing. `verified_at` is the corpus date (`VIGENTE_DESDE`) and `review_after` falls
 `_REVIEW_WINDOW_DAYS` later, both set in `render_operational_documents.py`. The window is 1,300
-days for all eight documents (until 2030-03-23), lengthened to cover the prototype's
+days for all eight documents (until 2030-06-28), lengthened to cover the prototype's
 demonstration and evaluation period. Retrieval discards a document past its `review_after`, and
 every bootstrap rewrites that date from the manifest, so extend the window and regenerate rather
 than editing the date of a managed document in the database.
+
+Two tests guard what the corpus says. `test_every_declared_section_is_indexed` checks that
+every manifest section reaches the index. The chunker now carries the current section across
+page breaks; it used to drop a section's text that continued onto the next page.
+`test_corpus_never_describes_itself_as_unreal` fails if the generated PDFs or the generating
+script call the material fictional, simulated, a test, a demonstration or an example. Retrieved
+text is read aloud, so such a sentence would be said to the person at the kiosk word for word.
 
 Managers can list, upload, update, version, download, reindex, and archive knowledge documents. Upload validation covers PDF signature, MIME type, file size, page count, extractable text, category metadata, and HTTP(S) source URLs; stored objects use generated UUID keys instead of user-supplied filenames.
 

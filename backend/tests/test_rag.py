@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -39,6 +40,66 @@ def test_generated_pdfs_are_searchable_and_split_by_section() -> None:
         "Atención en agencias",
     }
     assert all(chunk.page == 1 for chunk in chunks)
+
+
+def _corpus_chunks(spec: dict):
+    return chunk_pdf(
+        CORPUS_DIR / spec["file_name"],
+        model=settings_for_tests.embedding_model,
+        chunk_tokens=settings_for_tests.rag_chunk_tokens,
+        overlap_tokens=settings_for_tests.rag_chunk_overlap,
+        known_headings=set(spec["sections"]),
+    )
+
+
+def test_every_declared_section_is_indexed() -> None:
+    """A section whose body crosses a page break must still reach the index. The chunker
+    used to reset its section state on every page, so text on page 2 before the next
+    declared heading was dropped without a trace."""
+    manifest = json.loads((CORPUS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for spec in manifest["documents"]:
+        indexed = {chunk.section for chunk in _corpus_chunks(spec)}
+        missing = [section for section in spec["sections"] if section not in indexed]
+        assert not missing, (spec["slug"], missing)
+
+
+# Retrieval hands corpus text to the model and the kiosk reads it aloud: a sentence that
+# calls the material fictional, simulated or illustrative would be said word for word to the
+# person at the kiosk. Checked on the generated PDFs (what is indexed) and on the script that
+# writes them (so a regenerated corpus cannot reintroduce it).
+_DISCLAIMER = re.compile(
+    r"ficti|simulad|de\s+prueba|demostraci|no\s+(?:es|son)\s+reales?|ilustrativ|"
+    r"de\s+ejemplo|inventad|datos\s+falsos",
+    re.IGNORECASE,
+)
+
+
+def test_corpus_never_describes_itself_as_unreal() -> None:
+    manifest = json.loads((CORPUS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for spec in manifest["documents"]:
+        text = " ".join(chunk.content for chunk in _corpus_chunks(spec))
+        assert not _DISCLAIMER.search(text), (spec["slug"], _DISCLAIMER.search(text).group(0))
+    script = Path(__file__).parents[1] / "scripts" / "render_operational_documents.py"
+    quoted = " ".join(re.findall(r'"([^"\n]*)"', script.read_text(encoding="utf-8")))
+    assert not _DISCLAIMER.search(quoted), _DISCLAIMER.search(quoted).group(0)
+
+
+def test_corpus_says_where_to_start_a_credit_or_open_a_salary_account() -> None:
+    """The questions people ask right after the requirements -- where to start the credit,
+    who opens the account for the salary -- need a section of their own, written the way
+    the question is asked, or retrieval returns the requirements again and the kiosk says it
+    has no confirmed information."""
+    manifest = json.loads((CORPUS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    by_slug = {spec["slug"]: spec for spec in manifest["documents"]}
+    assert "¿Cómo y dónde inicio una solicitud de crédito?" in by_slug["creditos-bmsc"]["sections"]
+    assert (
+        "¿Cómo abro una cuenta para recibir mi sueldo?"
+        in by_slug["cuentas-requisitos-bmsc"]["sections"]
+    )
+    manual = " ".join(
+        chunk.content for chunk in _corpus_chunks(by_slug["manual-operativo-sucursal"])
+    )
+    assert "Ventanilla 2, plataforma" in manual
 
 
 def test_manifest_hashes_match_versioned_pdfs() -> None:

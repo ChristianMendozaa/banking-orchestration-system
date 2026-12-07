@@ -38,7 +38,19 @@
         },
         "CONSULTA_GENERAL": {
           "level": 3,
-          "description": "Orientacion general y recepcion inicial de reclamos"
+          "description": "Recepcion inicial de reclamos y consultas sobre seguridad de cuentas y operaciones"
+        }
+      }
+    },
+    {
+      "name": "Lucia Vargas",
+      "title": "Plataforma y Atencion al Cliente",
+      "window": "Ventanilla 2",
+      "email": "lucia.vargas@bmsc.com.bo",
+      "skills": {
+        "CONSULTA_GENERAL": {
+          "level": 5,
+          "description": "Apertura y manejo de cuentas de ahorro, cuentas de sueldo, abono y cobro de rentas y jubilaciones, certificados, extractos y cuentas de titulares fallecidos"
         }
       }
     },
@@ -70,7 +82,7 @@
         },
         "CONSULTA_GENERAL": {
           "level": 4,
-          "description": "Productos, cuentas, canales y atencion general"
+          "description": "Productos, canales de atencion y orientacion general"
         }
       }
     }
