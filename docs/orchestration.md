@@ -157,6 +157,13 @@ topic personal ("el saldo" after "algo de mi cuenta" resolves to "el saldo de mi
 When this changes what the floor would have enforced, the requirement's source is
 `MODEL+SCOPED`; a reply with no useful detail keeps the opener's signal.
 
+A correction works the other way. When the person rejects the read-back and restates the
+request in the same category, the floor also reads the rejected request. The person corrected
+what they want, not the fact that they hold an account here, so "tengo mi cuenta aquí" keeps a
+restated credit request from dropping to an anonymous `GENERAL` answer. A correction to another
+category ("no, solo quería el horario") carries nothing over
+(`turn_nodes._keep_floor_through_correction`).
+
 A decision that contradicts itself is classified once more before any floor runs: a
 `customer_summary` that reads back a further need ("…y también saber a qué hora abre") with
 `additional_needs` empty would have the person confirm a request the kiosk then drops. The

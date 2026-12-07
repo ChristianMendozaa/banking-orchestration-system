@@ -84,6 +84,11 @@ class OrchestrationState(TypedDict, total=False):
     latest_masked_reply: str | None
     classification_input: str
     previous_routing_category: Category
+    # The request whose read-back the person rejected, when this turn is their correction.
+    # What they said about their own products there still holds if the correction stays on
+    # the same topic. Absent on every other turn.
+    corrected_masked_text: str
+    corrected_category: Category
     previous_clarification_question: str
     pii_metadata: dict
     decision: ClassificationDecision

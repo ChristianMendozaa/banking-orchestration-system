@@ -44,6 +44,18 @@ class CaseRepository:
             .order_by(Requirement.created_at.desc())
         )
 
+    async def rejected_requirement(self, db: AsyncSession, session_id: UUID) -> Requirement | None:
+        """The primary requirement whose read-back the person just rejected."""
+        return await db.scalar(
+            select(Requirement)
+            .where(
+                Requirement.session_id == session_id,
+                Requirement.confirmation_decision.is_(False),
+                Requirement.need_index == 0,
+            )
+            .order_by(Requirement.created_at.desc())
+        )
+
     async def requirements_for_turn(
         self, db: AsyncSession, session_id: UUID, turn_id: UUID
     ) -> list[Requirement]:
