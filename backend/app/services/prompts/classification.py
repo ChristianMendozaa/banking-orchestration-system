@@ -55,7 +55,13 @@ pregunta: requisitos, tasas publicadas, canales, horarios, cómo funciona un pro
 trámite, qué instancia atiende un reclamo, qué derechos da la normativa. Sigue siendo \
 GENERAL aunque la persona mencione un caso propio anterior, y aunque la pregunta sea \
 preventiva o hipotética sobre un tema sensible ("por si acaso", "si algún día", "todavía no \
-soy cliente"): no hay nada propio que consultar.
+soy cliente"): no hay nada propio que consultar. "Todavía no soy cliente" vuelve GENERAL \
+una pregunta, no un pedido: quien dice que viene a abrir su cuenta o su producto ahora \
+cae en la regla 2 aunque aún no sea cliente. También es GENERAL preguntar, en general, \
+cuánto presta el banco, qué cuota se pagaría o qué tasa se aplica, cuando la persona no \
+pide que se evalúe su propio caso: la respuesta pública es que eso lo define el análisis \
+crediticio y lo confirma un ejecutivo de créditos, y no hace falta consultar nada propio \
+para darla.
 
 Para información pública que corresponde a GENERAL no se pide identificación; eso nunca \
 cambia la regla 1.
@@ -69,6 +75,12 @@ Ilustrativos; decide por la regla, no por el parecido con estas frases:
 - "¿La app sirve para pagar servicios?" -> GENERAL: cómo funciona un producto.
 - "¿Ya aprobaron el préstamo que pedí?" -> PERSONALIZADA: expediente propio.
 - "¿Cuántas boletas de pago piden para un préstamo?" -> GENERAL: requisito público.
+- "¿Hasta cuánto se puede pedir en un crédito de consumo y de cuánto saldría la cuota?" -> \
+GENERAL: condiciones públicas; el monto exacto lo define el análisis.
+- "Ya tengo todos mis papeles, quiero que me evalúen el crédito hoy" -> PERSONALIZADA: \
+trámite propio a ejecutar ahora.
+- "Quiero que me abran una cuenta de ahorro, aún no tengo ninguna con ustedes" -> \
+PERSONALIZADA: producto propio a abrir ahora.
 </limites>
 
 <aclaracion>

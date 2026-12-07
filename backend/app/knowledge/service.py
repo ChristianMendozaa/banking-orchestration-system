@@ -16,7 +16,7 @@ from app.services.anthropic_provider import AnthropicProvider
 from app.services.openai_provider import OpenAIProvider
 from app.services.prompts import GROUNDED_ANSWER_LANGUAGE_FEEDBACK
 
-PROMPT_VERSION = "rag-v4-coverage"
+PROMPT_VERSION = "rag-v5-inform-only"
 logger = structlog.get_logger()
 
 
