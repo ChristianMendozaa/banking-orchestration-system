@@ -32,6 +32,7 @@ from app.services.agents.rules.language import (
     comprehension_repair_question,
     unresolved_customer_summary,
 )
+from app.services.agents.rules.sensitivity import _LEVEL_ORDER, sensitivity_floor
 from app.services.graph import confirmation_nodes
 from app.services.graph.conversation_context import as_classification_input, build_dialogue
 from app.services.graph.state import (
@@ -227,7 +228,20 @@ async def mask_pii(state: OrchestrationState, runtime: Runtime[GraphContext]) ->
         active_category=active_category,
         clarification=clarification,
     )
+    correction: dict = {}
+    if (
+        not payload.is_clarification
+        and kiosk_session.status == SessionStatus.LISTENING
+        and kiosk_session.correction_count > 0
+    ):
+        rejected = await runtime.context.repository.rejected_requirement(db, kiosk_session.id)
+        if rejected is not None:
+            correction = {
+                "corrected_masked_text": rejected.masked_text,
+                "corrected_category": rejected.routing_category,
+            }
     return {
+        **correction,
         "masked_context": context,
         # Only a clarification has an accumulated context to tell apart from the reply.
         "latest_masked_reply": masked.masked_text if clarification is not None else None,
@@ -261,6 +275,7 @@ async def classify(state: OrchestrationState, runtime: Runtime[GraphContext]) ->
                 )
             }
         )
+    decision, source = _keep_floor_through_correction(state, decision, source)
     if state["turn_payload"].is_clarification:
         CLARIFICATION_OUTCOMES.labels(outcome=decision.clarification_outcome.value).inc()
     # Carried separately from `decision` because it is a retrieval key, not a decision: the
@@ -272,6 +287,28 @@ async def classify(state: OrchestrationState, runtime: Runtime[GraphContext]) ->
         "classification_source": source,
         "standalone_question": standalone,
     }
+
+
+def _keep_floor_through_correction(
+    state: OrchestrationState, decision: ClassificationDecision, source: str
+) -> tuple[ClassificationDecision, str]:
+    """A correction that stays on the same topic keeps what the person said about their own
+    products before it.
+
+    Rejecting a read-back says the kiosk misunderstood what the person wants, not that "yo
+    tengo mi cuenta aquí" stopped being true. The corrected turn used to be classified on
+    its own words alone, so a credit request that opened as SENSIBLE came back GENERAL and
+    anonymous once the person restated it (2026-12-07). A correction to another topic ("no,
+    solo quería el horario") carries nothing over: the earlier words were about something
+    the person no longer asks for.
+    """
+    corrected_text = state.get("corrected_masked_text")
+    if not corrected_text or state.get("corrected_category") is not decision.category:
+        return decision, source
+    floor = sensitivity_floor(corrected_text, decision.category)
+    if floor is None or _LEVEL_ORDER[floor] <= _LEVEL_ORDER[decision.consultation_level]:
+        return decision, source
+    return decision.model_copy(update={"consultation_level": floor}), "MODEL+FLOOR"
 
 
 def route_ambiguity(state: OrchestrationState, runtime: Runtime[GraphContext]) -> str:

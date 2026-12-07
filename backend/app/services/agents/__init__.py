@@ -20,6 +20,7 @@ from app.services.agents.rules.categories import category_from_keywords
 from app.services.agents.rules.language import (
     customer_facing_text_is_natural,
     customer_summary_for,
+    customer_summary_is_natural,
     grounded_answer_is_natural,
 )
 from app.services.agents.rules.sensitivity import _LEVEL_ORDER, sensitivity_floor
@@ -34,6 +35,7 @@ __all__ = [
     "category_from_keywords",
     "customer_facing_text_is_natural",
     "customer_summary_for",
+    "customer_summary_is_natural",
     "grounded_answer_is_natural",
     "sensitivity_floor",
 ]

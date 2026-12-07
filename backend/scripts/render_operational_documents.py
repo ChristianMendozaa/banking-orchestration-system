@@ -27,8 +27,8 @@ OPERATIONS_DIR = ROOT / "backend" / "doc" / "operacion"
 # Bumped on every content revision: `KnowledgeIngestionService._ingest_document` refuses
 # to re-ingest a slug whose bytes changed while its version stayed the same, so an
 # edit here without a bump is a failed corpus bootstrap rather than a silent swap.
-VERSION = "2026.08.2"
-VIGENTE_DESDE = "31/08/2026"
+VERSION = "2026.12.2"
+VIGENTE_DESDE = "06/12/2026"
 
 BLUE = colors.HexColor("#0B4F8A")
 LIGHT_BLUE = colors.HexColor("#EAF4FC")
@@ -283,6 +283,21 @@ def render_rag_documents() -> dict[str, list[str]]:
                 "dependientes.",
             ),
             (
+                "¿Cómo abro una cuenta para recibir mi sueldo?",
+                "La cuenta donde un empleador deposita el sueldo es una caja de ahorro a "
+                "nombre del trabajador. Para abrirla se presentan los mismos documentos de "
+                "cualquier producto de ahorro: cédula de identidad vigente y, si no tienes "
+                "historial previo en el banco, un comprobante de domicilio con antigüedad no "
+                "mayor a 90 días. La apertura la realiza un ejecutivo de plataforma en "
+                "agencia; en la Sucursal Centro, en la Ventanilla 2, y se completa en la misma "
+                "visita. El depósito inicial depende de la cuenta que elijas: la Súper Makro "
+                "Cuenta se abre sin monto mínimo (Bs. 0) y la Cuenta de Ahorro Rinde+ pide un "
+                "monto mínimo de Bs. 2.000 si se abre en agencia. El banco entrega una "
+                "constancia con el número de cuenta, que se presenta al empleador para que "
+                "registre la cuenta de abono. El kiosco no abre cuentas, pero en el kiosco "
+                "puedes pedir que te atienda un ejecutivo de plataforma para abrirla.",
+            ),
+            (
                 "Súper Makro Cuenta",
                 "La Súper Makro Cuenta puede abrirse en moneda nacional con monto mínimo "
                 "publicado de Bs. 0. Permite participar en sorteos según el saldo y el "
@@ -364,6 +379,17 @@ def render_rag_documents() -> dict[str, list[str]]:
                 "donde se recibe el salario; (4) para personas independientes, respaldo "
                 "de compras o ventas del último año; y (5), si existen otros préstamos "
                 "vigentes, el plan de pagos correspondiente.",
+            ),
+            (
+                "¿Cómo y dónde inicio una solicitud de crédito?",
+                "Una solicitud de crédito de consumo se puede iniciar en línea o en agencia "
+                "con un ejecutivo de créditos; en la Sucursal Centro, los créditos se "
+                "atienden en la Ventanilla 4. Para iniciarla en agencia conviene llevar los "
+                "documentos de los requisitos generales. El ejecutivo de créditos recibe la "
+                "solicitud, realiza el análisis crediticio y, con ese análisis, informa el "
+                "monto que se puede otorgar, la tasa, el plazo y la cuota. En el kiosco "
+                "puedes pedir que te atienda un ejecutivo de créditos para iniciar la "
+                "solicitud.",
             ),
             (
                 "Tasas y condiciones",
@@ -547,10 +573,12 @@ def render_rag_documents() -> dict[str, list[str]]:
         [
             (
                 "Clasificación de ventanillas",
-                "Ventanilla 1 atiende prevención de fraude; Ventanilla 3, tarjetas y "
-                "seguridad; Ventanilla 4, créditos y atención general; Ventanilla 5, banca "
-                "digital. Si el especialista está ocupado, el caso queda pendiente sin "
-                "reasignación a un perfil incompatible.",
+                "Ventanilla 1 atiende prevención de fraude; Ventanilla 2, plataforma: "
+                "apertura y manejo de cuentas, cuentas de sueldo, rentas y jubilaciones, "
+                "certificados y extractos; Ventanilla 3, tarjetas y seguridad; Ventanilla 4, "
+                "créditos y atención general; Ventanilla 5, banca digital. Si el "
+                "especialista está ocupado, el caso queda pendiente sin reasignación a un "
+                "perfil incompatible.",
             ),
             (
                 "Prioridad",
@@ -779,7 +807,8 @@ def render_executive_catalog(data: dict) -> None:
 _INTERNAL_SLUGS = {"manual-operativo-sucursal"}
 # Retrieval drops documents past `review_after`, and every bootstrap rewrites that date from
 # the manifest. The window was lengthened (from 90 days, 365 for the operating manual) to
-# cover the prototype's demonstration and evaluation period: it runs to March 2030.
+# cover the prototype's demonstration and evaluation period: from the December 2026 corpus
+# it runs to June 2030.
 _REVIEW_WINDOW_DAYS = 1300
 
 

@@ -52,6 +52,7 @@ from app.services.orchestrator.speech import (
     identification_plan,
     pending_assignment_plan,
     reconfirm_plan,
+    with_empathy,
     with_privacy_notice,
 )
 
@@ -138,6 +139,14 @@ def analysis_response(
         plan,
         requirement.pii_metadata.get("types", []),
     )
+    # Only on the kiosk's first question of the conversation: the clarify node has already
+    # counted the question it is asking, and an acknowledgement repeated on every turn stops
+    # sounding like one.
+    first_question = kiosk_session.correction_count == 0 and kiosk_session.clarification_count == (
+        1 if question else 0
+    )
+    if requirement.distress_detected and first_question and not handoff_confirmation:
+        speech, plan = with_empathy(speech, plan)
     return TurnAnalysisResponse(
         requirement_id=requirement.id,
         status=(
@@ -344,6 +353,7 @@ async def build_result(
             ),
             unanswered_question=primary_case.grounding_status is GroundingStatus.NO_EVIDENCE,
             money_movement=requests_money_movement(primary_requirement.masked_text),
+            preferential=primary_case.session.preferential_attention,
         )
     elif primary_ticket:
         speech, plan = pending_assignment_plan(primary_ticket.number)

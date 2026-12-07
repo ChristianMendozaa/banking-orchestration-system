@@ -40,11 +40,18 @@ def chunk_pdf(
     headings = {heading.casefold(): heading for heading in (known_headings or set())}
     result: list[TextChunk] = []
     ordinal = 0
+    # The declared section and whether one has been seen carry across pages: a section whose
+    # body runs onto the next page (or whose heading is the last line of a page) continues
+    # there. Resetting them per page silently dropped every line on page 2+ that came before
+    # the next declared heading -- "Límite de la orientación" vanished from the index when a
+    # new section pushed its body past the page break, heading still on page 1.
+    current_section: str | None = None
+    seen_declared_heading = not headings
     for page_number, page_text in enumerate(extract_pdf_pages(path), start=1):
         segments: list[tuple[str | None, list[str]]] = []
-        current_section: str | None = f"Página {page_number}"
+        if not headings or current_section is None:
+            current_section = f"Página {page_number}"
         current_lines: list[str] = []
-        seen_declared_heading = not headings
         for raw_line in page_text.splitlines():
             line = raw_line.strip()
             if not line or line.startswith("Sistema de Orquestación") or line.startswith("Página "):

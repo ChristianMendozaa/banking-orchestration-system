@@ -2151,3 +2151,61 @@ async def test_a_yes_that_raises_something_else_does_not_swallow_it(client: Asyn
     raised = [event for event in events if event.event_type == "ADDITIONAL_NEED_RAISED"]
     assert len(raised) == 1
     assert "cargo" in raised[0].metadata_json["need"]
+
+
+async def _reject_first_read_back(client: AsyncClient, opener: str) -> tuple[str, dict]:
+    session_id, token = await _session(client)
+    headers = {"X-Session-Token": token}
+    turn = await client.post(
+        f"/api/v1/kiosk/sessions/{session_id}/turns",
+        headers=headers,
+        json={"turn_id": str(uuid4()), "transcript": opener},
+    )
+    assert turn.status_code == 200, turn.text
+    assert turn.json()["consultation_level"] == "SENSIBLE"
+    rejected = await client.post(
+        f"/api/v1/kiosk/sessions/{session_id}/confirmation",
+        headers=headers,
+        json={"requirement_id": turn.json()["requirement_id"], "confirmed": False},
+    )
+    assert rejected.json()["next_action"] == "CAPTURE"
+    return session_id, headers
+
+
+async def test_a_same_topic_correction_keeps_the_own_account_floor(client: AsyncClient) -> None:
+    """Rejecting the read-back corrects what the person wants, not the fact that they hold an
+    account here: the restated credit request must not drop to an anonymous GENERAL answer."""
+    session_id, headers = await _reject_first_read_back(
+        client, "Tengo mi cuenta aquí hace años y quiero pedir un crédito para mi negocio."
+    )
+    restated = await client.post(
+        f"/api/v1/kiosk/sessions/{session_id}/turns",
+        headers=headers,
+        json={
+            "turn_id": str(uuid4()),
+            "transcript": "Quisiera saber qué créditos hay y qué papeles piden para un préstamo.",
+        },
+    )
+    assert restated.status_code == 200, restated.text
+    body = restated.json()
+    assert body["category"] == "SOLICITUD_CREDITO"
+    assert body["consultation_level"] == "SENSIBLE"
+    assert body["next_action"] == "CONFIRM"
+
+
+async def test_a_correction_to_another_topic_carries_nothing_over(client: AsyncClient) -> None:
+    session_id, headers = await _reject_first_read_back(
+        client, "Tengo mi cuenta aquí hace años y quiero pedir un crédito para mi negocio."
+    )
+    restated = await client.post(
+        f"/api/v1/kiosk/sessions/{session_id}/turns",
+        headers=headers,
+        json={
+            "turn_id": str(uuid4()),
+            "transcript": "No, solo quería saber el horario de atención.",
+        },
+    )
+    assert restated.status_code == 200, restated.text
+    body = restated.json()
+    assert body["category"] == "CONSULTA_GENERAL"
+    assert body["consultation_level"] == "GENERAL"

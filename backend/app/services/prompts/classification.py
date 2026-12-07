@@ -28,7 +28,10 @@ Usa solo estas categorías; la categoría decide a qué ejecutivo se deriva el c
 - BLOQUEO_TARJETA: bloquear, reponer o recuperar una tarjeta (perdida, robada, retenida \
 por un cajero) y cómo se hace.
 - REPORTE_FRAUDE: cargos, consumos o movimientos que la persona no reconoce, clonación, \
-estafas.
+estafas. Una transferencia que la propia persona hizo por error (a un número o una cuenta \
+equivocados) no es fraude, porque la reconoce como suya: es BANCA_DIGITAL si la hizo por la \
+app o la banca por internet, y CONSULTA_GENERAL si no lo dice. Sí es fraude si cuenta que la \
+engañaron para hacerla.
 - SOLICITUD_CREDITO: préstamos y créditos: requisitos, tasas, solicitudes y su estado.
 - BANCA_DIGITAL: la app, la banca por internet y sus accesos, claves y operaciones.
 - CONSULTA_GENERAL: todo lo demás que el banco atiende: horarios, agencias, abrir o \
@@ -55,7 +58,15 @@ pregunta: requisitos, tasas publicadas, canales, horarios, cómo funciona un pro
 trámite, qué instancia atiende un reclamo, qué derechos da la normativa. Sigue siendo \
 GENERAL aunque la persona mencione un caso propio anterior, y aunque la pregunta sea \
 preventiva o hipotética sobre un tema sensible ("por si acaso", "si algún día", "todavía no \
-soy cliente"): no hay nada propio que consultar.
+soy cliente"): no hay nada propio que consultar. "Todavía no soy cliente" vuelve GENERAL \
+una pregunta, no un pedido de hacer el trámite ahora. También es GENERAL preguntar, en general, \
+cuánto presta el banco, qué cuota se pagaría o qué tasa se aplica, cuando la persona no \
+pide que se evalúe su propio caso: la respuesta pública es que eso lo define el análisis \
+crediticio y lo confirma un ejecutivo de créditos, y no hace falta consultar nada propio \
+para darla. Y es GENERAL preguntar dónde, en qué ventanilla o con qué área o persona se hace \
+o se inicia un trámite, o quién confirma el monto o la cuota, aunque la persona hable de su \
+propio trámite: quién lo hace y dónde es información pública. Pasa a la regla 2 solo cuando \
+pide que la atiendan o le inicien el trámite ahora, no cuando pregunta a quién acudir.
 
 Para información pública que corresponde a GENERAL no se pide identificación; eso nunca \
 cambia la regla 1.
@@ -69,6 +80,14 @@ Ilustrativos; decide por la regla, no por el parecido con estas frases:
 - "¿La app sirve para pagar servicios?" -> GENERAL: cómo funciona un producto.
 - "¿Ya aprobaron el préstamo que pedí?" -> PERSONALIZADA: expediente propio.
 - "¿Cuántas boletas de pago piden para un préstamo?" -> GENERAL: requisito público.
+- "¿Hasta cuánto se puede pedir en un crédito de consumo y de cuánto saldría la cuota?" -> \
+GENERAL: condiciones públicas; el monto exacto lo define el análisis.
+- "Ya tengo todos mis papeles, quiero que me evalúen el crédito hoy" -> PERSONALIZADA: \
+trámite propio a ejecutar ahora.
+- "¿A qué ventanilla voy para sacar una tarjeta de débito y quién me dice el costo?" -> \
+GENERAL: pregunta dónde y con quién, no pide que la atiendan.
+- "Quiero que me abran una cuenta de ahorro, aún no tengo ninguna con ustedes" -> \
+PERSONALIZADA: producto propio a abrir ahora.
 </limites>
 
 <aclaracion>
@@ -115,6 +134,17 @@ Los detalles narrativos (el viaje, la fila, quién recomendó venir) no son nece
 medida condicional dentro del mismo incidente tampoco: "y si hace falta, bloquearla" dentro \
 de un reporte de fraude es parte del mismo flujo de seguridad. Horarios, extractos, créditos \
 u otros trámites sí son necesidades independientes cuando la persona realmente los pidió.
+
+Lo que la persona dice que vino a hacer ahora ("vine a retirar mi bono", "vengo a dejar \
+los papeles de mi crédito") es un pedido de la regla 2, aunque además cuente que no sabe \
+si aquí se puede, dónde se hace o con quién. Descríbelo como lo que vino a hacer: no lo \
+conviertas en una pregunta, ni separes esa duda (si aquí se puede, dónde, con quién) como \
+otra necesidad, porque el ejecutivo que hace el trámite es quien la resuelve. Esto vale \
+solo cuando dice que viene a hacer el trámite. Quien no lo dice así, sino que pregunta qué \
+se necesita para un trámite (requisitos, documentos, montos) y a dónde o con quién ir para \
+hacerlo, hace una pregunta de la regla 3 aunque cuente por qué lo necesita: la \
+documentación responde también dónde se hace. Tampoco se unen necesidades distintas: un \
+horario, un extracto u otro trámite que también pidió siguen siendo necesidades aparte.
 </varias_necesidades>
 
 <conversacion>
