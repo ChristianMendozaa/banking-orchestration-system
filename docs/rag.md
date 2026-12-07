@@ -28,18 +28,19 @@ An automatic response requires all of the following:
 2. The query has already been masked.
 3. Retrieved documents are active, within their review period, category-compatible, and above the configured similarity threshold.
 4. The prompt context stays within the configured token budget.
-5. The orchestration model (Claude Haiku 5.5) returns a structured response with at least one citation and a `coverage` verdict of `FULL` or `PARTIAL`. `PARTIAL` means the question has several parts and the evidence answers some of them: the answer gives the documented part and says, in one sentence, that an executive confirms the rest. A `PARTIAL` that does not name its gap in `missing` is refused, and `NONE` (including evidence about a neighbouring matter) routes to a person.
+5. The orchestration model (Claude Haiku 5.5) returns a structured response with at least one citation and a `coverage` verdict of `FULL` or `PARTIAL`. A fact the evidence does not mention is never stated as absent ("no se pide depósito"): that part is uncovered and is said to be unconfirmed. `PARTIAL` means the question has several parts and the evidence answers some of them: the answer gives the documented part and says, in one sentence, that an executive confirms the rest. A `PARTIAL` that does not name its gap in `missing` is refused, and `NONE` (including evidence about a neighbouring matter) routes to a person.
 6. Every cited chunk belongs to the exact retrieved evidence set.
 7. Both renderings — the screen `answer` and the `spoken` one — address the person as *tú*. An answer in *usted* (the corpus's own register) is regenerated once with the reason spelled out, and rejected as `ANSWER_LANGUAGE_REJECTED` if it comes back in *usted* again.
 
 Every retrieval attempt records its outcome, prompt version, retrieved chunk metadata, and an answer hash when applicable. The raw generated answer is not duplicated in the RAG audit record.
 
 The corpus itself is eight manifest-managed PDFs (`backend/doc/rag/`), currently at version
-`2026.12.1`. Version `2026.08.2` added the sections the eval runs showed missing (agency hours,
+`2026.12.2`. Version `2026.08.2` added the sections the eval runs showed missing (agency hours,
 accounts for minors, periodic-payment deposits, among others). `2026.12.1` adds the questions
 people ask right after the requirements: "¿Cómo y dónde inicio una solicitud de crédito?" and
 "¿Cómo abro una cuenta para recibir mi sueldo?". It also lists the Ventanilla 2 platform desk
-in the operating manual. Each regeneration writes a fresh `sha256`, `verified_at`, and
+in the operating manual. `2026.12.2` adds the opening deposit of each savings account to the
+salary-account section. Each regeneration writes a fresh `sha256`, `verified_at`, and
 `review_after`. The ingestion CLI verifies the `sha256` before
 indexing. `verified_at` is the corpus date (`VIGENTE_DESDE`) and `review_after` falls
 `_REVIEW_WINDOW_DAYS` later, both set in `render_operational_documents.py`. The window is 1,300

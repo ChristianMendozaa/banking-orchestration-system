@@ -5,7 +5,7 @@
       "slug": "canales-atencion-bmsc",
       "file_name": "01_canales_y_atencion_bmsc.pdf",
       "title": "Canales y atención del Banco Mercantil Santa Cruz",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "OFFICIAL",
       "categories": [
         "CONSULTA_GENERAL"
@@ -26,13 +26,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "c3cf81f650f4fb77a5509b03f29400303af4f5db77f7c3839a9985ce3a44569f"
+      "sha256": "e7794b63e36b5ee2589b40c301a393a18a06c4cc30ecb45e0abb70ee915281e7"
     },
     {
       "slug": "cuentas-requisitos-bmsc",
       "file_name": "02_cuentas_y_requisitos_bmsc.pdf",
       "title": "Cuentas de ahorro y requisitos generales del BMSC",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "OFFICIAL",
       "categories": [
         "CONSULTA_GENERAL"
@@ -54,13 +54,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "3ba6ce0875a4307a7a714eddacbac905d3b70970927ff2c98b259275d37f0367"
+      "sha256": "946413723ca61d5460a32c5ad18c784b07ed36cf304accf7d17819d69b245f8c"
     },
     {
       "slug": "creditos-bmsc",
       "file_name": "03_creditos_bmsc.pdf",
       "title": "Orientación sobre créditos del Banco Mercantil Santa Cruz",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "OFFICIAL",
       "categories": [
         "SOLICITUD_CREDITO",
@@ -81,13 +81,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "08a5c47c957079277abbfe591a65779047d7b03202f09fc21198304780843e49"
+      "sha256": "02c2578f9ae3a2cd47e211716fb4b2ac12596e88550c2f6fb689bf49fa7c7a58"
     },
     {
       "slug": "banca-digital-seguridad",
       "file_name": "04_banca_digital_y_seguridad.pdf",
       "title": "Banca digital y seguridad del BMSC",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "OFFICIAL",
       "categories": [
         "BANCA_DIGITAL",
@@ -109,13 +109,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "8bdac619c798d726347406c5cd0c1eed6a37ea3b4ef398b4a38a333a57ab986d"
+      "sha256": "8cb16d57f5a23e3ffa104f05640de4074599a369bc8e3812835b094c6eda3fd5"
     },
     {
       "slug": "tarjetas-bloqueo-fraude",
       "file_name": "05_tarjetas_bloqueo_y_fraude.pdf",
       "title": "Tarjetas, bloqueo y reporte de fraude",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "HYBRID",
       "categories": [
         "BLOQUEO_TARJETA",
@@ -136,13 +136,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "e8cb3430663b6025cbd1e903d184891a68249dc371baa6b865b7dc4a2a8e2581"
+      "sha256": "5575eab723bfa916839b57832f85ffe6d3fcd3b760f018e13447e3a4e6b915f7"
     },
     {
       "slug": "reclamos-derechos",
       "file_name": "06_reclamos_y_derechos.pdf",
       "title": "Reclamos y derechos del consumidor financiero",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "REGULATORY",
       "categories": [
         "CONSULTA_GENERAL"
@@ -161,13 +161,13 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "5b810a842bc0ebc010b1ff1ab321153385a0b1e28f8fdbb6a542d562da50f108"
+      "sha256": "6f4200914d93f9a1d0f530415ee82c6988ba9047a5aeff5da17ab101f3246f2d"
     },
     {
       "slug": "manual-operativo-sucursal",
       "file_name": "07_manual_operativo_sucursal.pdf",
       "title": "Manual operativo de atención presencial",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "INTERNAL",
       "categories": [
         "BLOQUEO_TARJETA",
@@ -187,13 +187,13 @@
       "source_urls": [],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "31b85d66b5766d0079a4c19f15f37351da8a62e7a904d3af564f38acf6c35cfc"
+      "sha256": "c7546b358e34e78fb9fc738c565685dddcb19688b0f24db7164ee6e824827b92"
     },
     {
       "slug": "preguntas-frecuentes-bmsc",
       "file_name": "08_preguntas_frecuentes_bmsc.pdf",
       "title": "Preguntas frecuentes de atención bancaria",
-      "version": "2026.12.1",
+      "version": "2026.12.2",
       "source_type": "HYBRID",
       "categories": [
         "BLOQUEO_TARJETA",
@@ -221,7 +221,7 @@
       ],
       "verified_at": "2026-12-06T00:00:00+00:00",
       "review_after": "2030-06-28T00:00:00+00:00",
-      "sha256": "d58359fc73da34f3faa1418ebc01f304124ddca6ada36ed5ec4c9a362957d7e2"
+      "sha256": "1612d3ce9a52aeb1fd08a1780a8f1e3ea5fd10e5939f676e9bfeed7c73e3ad74"
     }
   ]
 }

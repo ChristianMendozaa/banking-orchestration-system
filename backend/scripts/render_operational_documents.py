@@ -27,7 +27,7 @@ OPERATIONS_DIR = ROOT / "backend" / "doc" / "operacion"
 # Bumped on every content revision: `KnowledgeIngestionService._ingest_document` refuses
 # to re-ingest a slug whose bytes changed while its version stayed the same, so an
 # edit here without a bump is a failed corpus bootstrap rather than a silent swap.
-VERSION = "2026.12.1"
+VERSION = "2026.12.2"
 VIGENTE_DESDE = "06/12/2026"
 
 BLUE = colors.HexColor("#0B4F8A")
@@ -290,10 +290,12 @@ def render_rag_documents() -> dict[str, list[str]]:
                 "historial previo en el banco, un comprobante de domicilio con antigüedad no "
                 "mayor a 90 días. La apertura la realiza un ejecutivo de plataforma en "
                 "agencia; en la Sucursal Centro, en la Ventanilla 2, y se completa en la misma "
-                "visita. El banco entrega una constancia con el número de cuenta, que se "
-                "presenta al empleador para que registre la cuenta de abono. El kiosco no "
-                "abre cuentas, pero en el kiosco puedes pedir que te atienda un ejecutivo de "
-                "plataforma para abrirla.",
+                "visita. El depósito inicial depende de la cuenta que elijas: la Súper Makro "
+                "Cuenta se abre sin monto mínimo (Bs. 0) y la Cuenta de Ahorro Rinde+ pide un "
+                "monto mínimo de Bs. 2.000 si se abre en agencia. El banco entrega una "
+                "constancia con el número de cuenta, que se presenta al empleador para que "
+                "registre la cuenta de abono. El kiosco no abre cuentas, pero en el kiosco "
+                "puedes pedir que te atienda un ejecutivo de plataforma para abrirla.",
             ),
             (
                 "Súper Makro Cuenta",

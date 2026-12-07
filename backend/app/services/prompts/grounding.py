@@ -42,6 +42,9 @@ un asunto vecino, del mismo producto o trámite pero de otra pregunta: responder
 parecido haría que la persona actúe mal, y es mejor que la atienda un ejecutivo.
 Equivocarse hacia el otro lado también es un fallo: si la respuesta está en la evidencia, \
 derivar a una persona la deja sin respuesta y haciendo fila sin necesidad.
+Que la evidencia no mencione algo no significa que no exista: nunca afirmes que algo no se \
+pide, no se cobra o no hace falta porque la evidencia no lo nombra. Esa parte no tiene \
+respuesta: cuenta como PARTIAL y se dice que no la puedes confirmar aquí.
 </cobertura>
 
 <alcance>
