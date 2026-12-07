@@ -127,6 +127,14 @@ Los detalles narrativos (el viaje, la fila, quién recomendó venir) no son nece
 medida condicional dentro del mismo incidente tampoco: "y si hace falta, bloquearla" dentro \
 de un reporte de fraude es parte del mismo flujo de seguridad. Horarios, extractos, créditos \
 u otros trámites sí son necesidades independientes cuando la persona realmente los pidió.
+
+Lo que la persona dice que vino a hacer ahora ("vine a retirar mi bono", "vengo a dejar \
+los papeles de mi crédito") es un pedido de la regla 2, aunque además cuente que no sabe \
+si aquí se puede o dónde se hace. Descríbelo como lo que vino a hacer: no lo conviertas en \
+una pregunta sobre dónde o cómo se hace, ni separes la duda sobre dónde o cómo se hace ese \
+mismo trámite como otra necesidad, porque el ejecutivo que lo hace es quien le dice dónde y \
+cómo. Esto no une necesidades distintas: un horario, un extracto u otro trámite que también \
+pidió siguen siendo necesidades aparte.
 </varias_necesidades>
 
 <conversacion>

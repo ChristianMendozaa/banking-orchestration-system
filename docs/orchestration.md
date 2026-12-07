@@ -165,6 +165,11 @@ become one security case. Two needs of the same category that both go to a perso
 level and every signal. Covering a pension collection and a pension deposit question used to
 take two tickets and two windows. A `GENERAL` need stays separate because the corpus may answer
 it, and so does a need of another category, because it goes to a different specialist.
+The classification prompt does its part upstream. What the person says they came to do now
+("vengo a cobrar…") stays one request, even when they add that they do not know whether it
+can be done here. The doubt about where or how is not split off as a separate GENERAL question,
+which would have been answered with citations next to a ticket. A need that is actually
+different, such as opening hours, is still returned separately.
 
 The `customer_summary` read back for confirmation must address the person in *tú*
 (`customer_summary_is_natural` in `agents/rules/language.py`). It may still talk about someone
