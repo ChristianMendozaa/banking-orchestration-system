@@ -63,7 +63,10 @@ una pregunta, no un pedido de hacer el trámite ahora. También es GENERAL pregu
 cuánto presta el banco, qué cuota se pagaría o qué tasa se aplica, cuando la persona no \
 pide que se evalúe su propio caso: la respuesta pública es que eso lo define el análisis \
 crediticio y lo confirma un ejecutivo de créditos, y no hace falta consultar nada propio \
-para darla.
+para darla. Y es GENERAL preguntar dónde, en qué ventanilla o con qué área o persona se hace \
+o se inicia un trámite, o quién confirma el monto o la cuota, aunque la persona hable de su \
+propio trámite: quién lo hace y dónde es información pública. Pasa a la regla 2 solo cuando \
+pide que la atiendan o le inicien el trámite ahora, no cuando pregunta a quién acudir.
 
 Para información pública que corresponde a GENERAL no se pide identificación; eso nunca \
 cambia la regla 1.
@@ -81,6 +84,8 @@ Ilustrativos; decide por la regla, no por el parecido con estas frases:
 GENERAL: condiciones públicas; el monto exacto lo define el análisis.
 - "Ya tengo todos mis papeles, quiero que me evalúen el crédito hoy" -> PERSONALIZADA: \
 trámite propio a ejecutar ahora.
+- "¿A qué ventanilla voy para sacar una tarjeta de débito y quién me dice el costo?" -> \
+GENERAL: pregunta dónde y con quién, no pide que la atiendan.
 - "Quiero que me abran una cuenta de ahorro, aún no tengo ninguna con ustedes" -> \
 PERSONALIZADA: producto propio a abrir ahora.
 </limites>

@@ -174,7 +174,10 @@ it, and so does a need of another category, because it goes to a different speci
 The classification prompt does its part upstream. What the person says they came to do now
 ("vengo a cobrar…") stays one request, even when they add that they do not know whether it
 can be done here. The doubt about where or how is not split off as a separate GENERAL question,
-which would have been answered with citations next to a ticket. This applies only when the
+which would have been answered with citations next to a ticket. Asking where, at which window
+or with whom a procedure is done or started, or who confirms the amount or the instalment, is
+`GENERAL` even about one's own procedure. It is rule 2 only when the person asks to be attended
+or to have the procedure started now. This applies only when the
 person says they came to carry out the procedure. Someone who asks what a procedure needs and
 where to go for it is asking a rule-3 question, which the corpus answers. A need that is
 actually different, such as opening hours, is still returned separately. A transfer the person
