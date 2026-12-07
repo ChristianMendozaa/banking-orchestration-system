@@ -211,6 +211,53 @@ def test_floor_ignores_possessives_that_are_not_banking_objects() -> None:
     assert sensitivity_floor(text, Category.CONSULTA_GENERAL) is None
 
 
+@pytest.mark.parametrize(
+    "text",
+    (
+        "Tengo cuenta aquí desde hace tiempo y quiero ver un crédito para mi negocio.",
+        "Ya tengo una cuenta en este banco, quiero saber qué me piden para un préstamo.",
+    ),
+)
+def test_having_an_account_here_names_ones_own_account(text: str) -> None:
+    assert sensitivity_floor(text, Category.SOLICITUD_CREDITO) is SENSIBLE
+
+
+@pytest.mark.parametrize(
+    "text",
+    (
+        "No tengo cuenta aquí, ¿qué necesito para abrir una?",
+        "Todavía no tengo cuenta en este banco, ¿qué documentos piden?",
+        "No tengo ninguna cuenta aquí todavía.",
+    ),
+)
+def test_not_having_an_account_here_is_not_ones_own_account(text: str) -> None:
+    assert sensitivity_floor(text, Category.CONSULTA_GENERAL) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    (
+        "Mi papá murió el mes pasado y tenía una cuenta de ahorro aquí, ¿qué hago?",
+        "Falleció mi esposo y quiero saber qué pasa con su jubilación.",
+        "Mi abuela ha fallecido, ella cobraba su renta en este banco.",
+    ),
+)
+def test_a_deceased_relatives_estate_is_a_personal_case(text: str) -> None:
+    assert sensitivity_floor(text, Category.CONSULTA_GENERAL) is PERSONALIZADA
+
+
+@pytest.mark.parametrize(
+    "text",
+    (
+        "Si algún día fallece mi papá, ¿qué pasa con su cuenta?",
+        "Mi mamá falleció hace años; hoy quiero saber el horario de la sucursal.",
+        "¿Qué documentos piden cuando fallece el titular de una cuenta?",
+    ),
+)
+def test_bereavement_without_an_estate_here_stays_public(text: str) -> None:
+    assert sensitivity_floor(text, Category.CONSULTA_GENERAL) is None
+
+
 def test_category_from_keywords_is_the_shared_table() -> None:
     """`_fallback` and the floor read the same rules; first match wins."""
     assert category_from_keywords("quiero reportar un fraude") is Category.REPORTE_FRAUDE
