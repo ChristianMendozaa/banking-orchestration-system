@@ -280,6 +280,15 @@ question on a small scale:
   - distress went unacknowledged;
   - same-specialist needs got two tickets.
 
+  The run after those fixes (`20261207T003317Z`, 38/42) was read the same way. The fixes
+  made then:
+  - the came-to-do rule had been worded too broadly;
+  - a mistaken transfer was being read as fraud;
+  - "tengo cuenta aquí" did not count as one's own account;
+  - a relative's estate was sometimes read as public information.
+
+  The classifier was also probed on all 42 openers before the next run.
+
   From that point the bank is evidence that those causes are fixed, not a held-out estimate
   of how the kiosk does on requests nobody looked at. A new round of the form is the next
   independent measurement.

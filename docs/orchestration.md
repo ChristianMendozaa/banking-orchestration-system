@@ -130,6 +130,12 @@ lowers it. Over-classification costs one confirmation turn; under-classification
 identification and human escalation outright. The keyword tables are shared with the offline
 fallback, so a floor and the fallback it mirrors cannot drift apart.
 
+"Tengo cuenta aquí" names one's own account as plainly as "mi cuenta" and raises the same way,
+unless it is negated ("no tengo cuenta aquí"). A relative's death next to money or a product
+held here ("mi mamá falleció y tenía su cuenta aquí") is `PERSONALIZADA`: the estate is a case
+that already exists, and only an executive who identifies the heir can act on it. A
+hypothetical framing keeps it public.
+
 A request to start a service ("quiero abrir una caja de ahorro", "vengo a solicitar un
 crédito") is `PERSONALIZADA` unless it is phrased as a request for information ("¿qué
 documentos piden?") or framed as preventive. Not being a customer yet does not veto it:
@@ -168,8 +174,12 @@ it, and so does a need of another category, because it goes to a different speci
 The classification prompt does its part upstream. What the person says they came to do now
 ("vengo a cobrar…") stays one request, even when they add that they do not know whether it
 can be done here. The doubt about where or how is not split off as a separate GENERAL question,
-which would have been answered with citations next to a ticket. A need that is actually
-different, such as opening hours, is still returned separately.
+which would have been answered with citations next to a ticket. This applies only when the
+person says they came to carry out the procedure. Someone who asks what a procedure needs and
+where to go for it is asking a rule-3 question, which the corpus answers. A need that is
+actually different, such as opening hours, is still returned separately. A transfer the person
+made to the wrong account by mistake is not fraud, because they recognise it as their own: it
+is `BANCA_DIGITAL` or `CONSULTA_GENERAL`. It is fraud only if they were deceived into making it.
 
 The `customer_summary` read back for confirmation must address the person in *tú*
 (`customer_summary_is_natural` in `agents/rules/language.py`). It may still talk about someone

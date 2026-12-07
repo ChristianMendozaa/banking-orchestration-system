@@ -28,7 +28,10 @@ Usa solo estas categorías; la categoría decide a qué ejecutivo se deriva el c
 - BLOQUEO_TARJETA: bloquear, reponer o recuperar una tarjeta (perdida, robada, retenida \
 por un cajero) y cómo se hace.
 - REPORTE_FRAUDE: cargos, consumos o movimientos que la persona no reconoce, clonación, \
-estafas.
+estafas. Una transferencia que la propia persona hizo por error (a un número o una cuenta \
+equivocados) no es fraude, porque la reconoce como suya: es BANCA_DIGITAL si la hizo por la \
+app o la banca por internet, y CONSULTA_GENERAL si no lo dice. Sí es fraude si cuenta que la \
+engañaron para hacerla.
 - SOLICITUD_CREDITO: préstamos y créditos: requisitos, tasas, solicitudes y su estado.
 - BANCA_DIGITAL: la app, la banca por internet y sus accesos, claves y operaciones.
 - CONSULTA_GENERAL: todo lo demás que el banco atiende: horarios, agencias, abrir o \
@@ -56,8 +59,7 @@ trámite, qué instancia atiende un reclamo, qué derechos da la normativa. Sigu
 GENERAL aunque la persona mencione un caso propio anterior, y aunque la pregunta sea \
 preventiva o hipotética sobre un tema sensible ("por si acaso", "si algún día", "todavía no \
 soy cliente"): no hay nada propio que consultar. "Todavía no soy cliente" vuelve GENERAL \
-una pregunta, no un pedido: quien dice que viene a abrir su cuenta o su producto ahora \
-cae en la regla 2 aunque aún no sea cliente. También es GENERAL preguntar, en general, \
+una pregunta, no un pedido de hacer el trámite ahora. También es GENERAL preguntar, en general, \
 cuánto presta el banco, qué cuota se pagaría o qué tasa se aplica, cuando la persona no \
 pide que se evalúe su propio caso: la respuesta pública es que eso lo define el análisis \
 crediticio y lo confirma un ejecutivo de créditos, y no hace falta consultar nada propio \
@@ -130,11 +132,14 @@ u otros trámites sí son necesidades independientes cuando la persona realmente
 
 Lo que la persona dice que vino a hacer ahora ("vine a retirar mi bono", "vengo a dejar \
 los papeles de mi crédito") es un pedido de la regla 2, aunque además cuente que no sabe \
-si aquí se puede o dónde se hace. Descríbelo como lo que vino a hacer: no lo conviertas en \
-una pregunta sobre dónde o cómo se hace, ni separes la duda sobre dónde o cómo se hace ese \
-mismo trámite como otra necesidad, porque el ejecutivo que lo hace es quien le dice dónde y \
-cómo. Esto no une necesidades distintas: un horario, un extracto u otro trámite que también \
-pidió siguen siendo necesidades aparte.
+si aquí se puede, dónde se hace o con quién. Descríbelo como lo que vino a hacer: no lo \
+conviertas en una pregunta, ni separes esa duda (si aquí se puede, dónde, con quién) como \
+otra necesidad, porque el ejecutivo que hace el trámite es quien la resuelve. Esto vale \
+solo cuando dice que viene a hacer el trámite. Quien no lo dice así, sino que pregunta qué \
+se necesita para un trámite (requisitos, documentos, montos) y a dónde o con quién ir para \
+hacerlo, hace una pregunta de la regla 3 aunque cuente por qué lo necesita: la \
+documentación responde también dónde se hace. Tampoco se unen necesidades distintas: un \
+horario, un extracto u otro trámite que también pidió siguen siendo necesidades aparte.
 </varias_necesidades>
 
 <conversacion>
