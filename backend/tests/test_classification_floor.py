@@ -258,6 +258,8 @@ def test_a_negation_that_is_not_negating_the_incident_still_raises_the_floor() -
         "Quisiera solicitar un préstamo personal.",
         "Vine a presentar un reclamo.",
         "Quiero sacar una ficha para tramitar mi crédito.",
+        "Necesito abrir una caja de ahorro para cobrar mi primer salario.",
+        "Vengo a abrir una caja de ahorros a mi nombre, todavía no tengo nada aquí.",
     ),
 )
 def test_direct_service_requests_require_personalized_attention(text: str) -> None:
@@ -271,6 +273,7 @@ def test_direct_service_requests_require_personalized_attention(text: str) -> No
         "Quiero saber cómo se abre una cuenta de ahorro.",
         "Quisiera información general para solicitar un préstamo.",
         "Quiero abrir una cuenta. ¿Qué documentos me van a pedir?",
+        "Quiero abrir una caja de ahorro, ¿qué papeles tengo que traer?",
     ),
 )
 def test_service_information_stays_general(text: str) -> None:
